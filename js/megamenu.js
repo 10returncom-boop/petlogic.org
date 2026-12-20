@@ -70,11 +70,11 @@
      ============================================================ */
   var chips = document.getElementById("phChips");
   if (chips) {
-    var html = '<a class="ph-chip" href="' + ROOT + 'blog.html">✨ 全部</a>';
+    var html = '<a class="ph-chip" href="' + ROOT + 'blog.html">全部</a>';
     DATA.forEach(function (cat) {
       var on = current === String(cat.page).toLowerCase() ? " on" : "";
       html += '<a class="ph-chip' + on + '" href="' + ROOT + cat.page + '">' +
-        cat.icon + " " + esc(cat.name) + "</a>";
+        esc(cat.name) + "</a>";
     });
     chips.innerHTML = html;
   }

@@ -1590,3 +1590,35 @@ article > .post-lead:first-child{margin:0 0 26px}
 @media (max-width:900px){
   article > .post-lead:first-child{margin:0 0 20px}
 }
+
+/* ============================================================
+   2026-12-20：分類 chips — 文字置中、無 icon、純黑字
+   ============================================================ */
+.ph-chips .ph-chip,
+.ph-chips .ph-chip:link,
+.ph-chips .ph-chip:visited{
+  justify-content:center!important;
+  text-align:center!important;
+  gap:0!important;
+  color:#000!important;
+  background:rgba(255,255,255,.86)!important;
+  border:1px solid rgba(0,0,0,.14)!important;
+  box-shadow:none!important;
+  letter-spacing:0!important;
+}
+.ph-chips .ph-chip *{color:#000!important}
+.ph-chips .ph-chip:hover{
+  color:#000!important;
+  background:#fff!important;
+  border-color:rgba(0,0,0,.42)!important;
+  transform:translateY(-1px)!important;
+  box-shadow:0 8px 16px -12px rgba(0,0,0,.45)!important;
+}
+.ph-chips .ph-chip:hover *{color:#000!important}
+.ph-chips .ph-chip.on,
+.ph-chips .ph-chip.on *{
+  color:#000!important;
+  background:#fff!important;
+  border-color:#000!important;
+  box-shadow:inset 0 0 0 1px #000!important;
+}
