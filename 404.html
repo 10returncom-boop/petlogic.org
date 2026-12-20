@@ -1,34 +1,63 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>404 頁面找不到 | PetLogic 寵物知識百科</title>
-<meta name="description" content="抱歉，您尋找的頁面不存在或已移動。回到 PetLogic 寵物知識百科首頁繼續瀏覽。">
+<title>404 頁面找不到 | PetLogic 毛毛邏輯</title>
+<meta name="description" content="抱歉，這個頁面不存在或已經搬家。回到 PetLogic 毛毛邏輯首頁，或從文章總覽找到你要的貓狗照護知識；也可以看十大專欄，從貓行為、狗訓練到營養與高齡照護。">
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#2a9d8f">
 <link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261220a">
+<link id="pl-megamenu-css" rel="stylesheet" href="css/megamenu.css?v=20261220v36">
+<link rel="stylesheet" href="css/site-v2.css?v=20261220v36">
 </head>
 <body>
 
-<header class="site-header" style="background-image:linear-gradient(rgba(15,25,35,0.6),rgba(15,25,35,0.75)),url('images/header-default.webp');">
-  <div class="header-inner">
-    <a href="index.html" class="site-logo">毛毛邏輯 寵物知識百科</a>
-    <nav class="site-nav">
-      <a href="index.html">🏠 首頁</a>
-      <a href="blog.html">📚 文章總覽</a>
+<header class="ph-header" id="phHeader">
+  <div class="ph-bar">
+    <a class="ph-brand" href="index.html" aria-label="PetLogic 毛毛邏輯 首頁">
+      <span class="ph-mark" aria-hidden="true">🐾</span>
+      <span class="ph-brand-t"><b>PetLogic</b><i>毛毛邏輯</i></span>
+    </a>
+    <nav class="ph-nav" aria-label="主選單">
+      <a href="index.html">首頁</a>
+      <a class="ph-navlink" href="index.html#cats" id="phMegaBtn" aria-expanded="false" aria-controls="phMega">十大專欄<span class="ph-cv">▾</span></a>
+      <a class="ph-navlink" href="blog.html" id="phHotBtn" aria-expanded="false" aria-controls="phHot">熱門文章<span class="ph-cv">▾</span></a>
       <a href="index.html#about">關於</a>
     </nav>
+    <div class="ph-tools">
+      <a class="ph-cta" href="blog.html">開始探索<em>→</em></a>
+      <button type="button" class="ph-mnav-btn" id="phMnavBtn" aria-expanded="false" aria-controls="phMnav">選單<span class="ph-cv">▾</span></button>
+      <button type="button" class="ph-burger" id="phBurger" aria-label="開啟分類目錄">☰</button>
+    </div>
   </div>
+  <div class="ph-panel ph-mega" id="phMega" hidden></div>
+  <div class="ph-panel ph-hot" id="phHot" hidden></div>
+<div class="ph-mnav" id="phMnav">
+    <a href="index.html">首頁<span>Home</span></a>
+    <a href="index.html#cats">十大專欄<span>10 分類</span></a>
+    <a href="blog.html">熱門文章<span>全部文章</span></a>
+    <a href="index.html#about">關於<span>About</span></a>
+  </div>
+<div class="ph-chips-wrap">
+  <div class="ph-chips" id="phChips" aria-label="十大專欄快速連結"></div>
+</div>
 </header>
 
+
 <main class="error-page">
+<nav class="ph-crumb" aria-label="麵包屑"><ol>
+<li><a href="index.html">首頁</a></li>
+
+<li aria-current="page"><span>文章總覽</span></li>
+</ol></nav>
+
   <div class="error-code">404</div>
   <h1>喵～這個頁面走丟了</h1>
   <p>你尋找的頁面可能已被移動、刪除，或從來不存在。別擔心，讓我們帶你回到正確的地方。</p>
   <div style="display:flex; gap:16px; flex-wrap:wrap; justify-content:center;">
-    <a href="index.html" class="btn">🏠 回到首頁</a>
+    <a href="./index.html" class="btn">🏠 回到首頁</a>
     <a href="blog.html" class="btn" style="background:var(--secondary);">📚 瀏覽文章</a>
   </div>
   <div style="margin-top:40px; max-width:600px; text-align:left;">
@@ -43,24 +72,68 @@
   </div>
 </main>
 
-<footer class="site-footer footer-animated" style="background-image:url('images/footer-default.gif');">
-<div class="footer-overlay">
-<div class="container footer-content">
-<div class="footer-brand">
-<img src="images/logo.webp" alt="PetLogic 寵物知識百科 logo" class="footer-logo" style="max-width:180px;height:auto;margin-bottom:10px;">
-<p>用科學邏輯理解你的毛孩</p>
-</div>
-<div class="footer-contact">
-<p><strong>聯絡：</strong>0968-222201</p>
-<p><strong>Line：</strong>331.today</p>
-</div>
-<div class="footer-bottom">
-<p>&copy; 2026 PetLogic 寵物知識百科 &middot; 設計規劃開發：舒安境</p>
-</div>
-</div>
-</div>
+<footer class="ph-footer">
+  <div class="ph-f-inner">
+    <div class="ph-f-top">
+      <div class="ph-f-brand">
+        <a class="ph-brand" href="index.html" aria-label="PetLogic 毛毛邏輯 首頁">
+          <span class="ph-mark" aria-hidden="true">🐾</span>
+          <span class="ph-brand-t"><b>PetLogic</b><i>毛毛邏輯</i></span>
+        </a>
+        <p>十大深度專欄，用實驗、數據與研究文獻理解毛孩。每一篇都標明依據來源，難用的商品會直接寫出來。</p>
+        <div class="ph-f-soc">
+          <a href="https://www.facebook.com/petlogic.org" aria-label="Facebook" rel="noopener">FB</a>
+          <a href="https://www.instagram.com/petlogic_org" aria-label="Instagram" rel="noopener">IG</a>
+          <a href="https://www.youtube.com/@petlogic_org" aria-label="YouTube" rel="noopener">YT</a>
+        </div>
+      </div>
+      <div class="ph-f-col">
+        <h4>行為與訓練</h4>
+        <a href="cat-behavior-lab.html">🐱 貓行為實驗室</a>
+        <a href="dog-training-science.html">🐕 狗訓練科學</a>
+        <a href="puppy-kitten-growth.html">🌱 幼犬幼貓成長誌</a>
+      </div>
+      <div class="ph-f-col">
+        <h4>健康、營養與選物</h4>
+        <a href="pet-nutrition-lab.html">🥼 寵物營養實驗室</a>
+        <a href="senior-pet-studies.html">🧓 高齡寵物學</a>
+        <a href="pet-product-science.html">🛒 寵物商品科學</a>
+        <a href="pet-goods-picks.html">🛍️ 順寵好物推薦</a>
+      </div>
+      <div class="ph-f-col">
+        <h4>文化與生活</h4>
+        <a href="exotic-species-chronicles.html">🦎 異寵物種誌</a>
+        <a href="pets-and-city.html">🏙️ 寵物與城市</a>
+        <a href="pet-culture.html">📜 寵物文化誌</a>
+        <a href="blog.html">📚 文章總覽</a>
+      </div>
+    </div>
+    <div class="ph-f-sub">
+      <div>
+        <h4>把毛孩的每一天，變成可觀察的數據</h4>
+        <p>訂閱 RSS 取得最新實測報告；有問題也可以直接找我們。</p>
+      </div>
+      <div class="ph-f-btns">
+        <a href="rss.xml">📡 訂閱 RSS</a>
+        <a class="ghost" href="tel:+886968222201">☎ 0968-222201</a>
+        <a class="ghost" href="index.html#about">LINE：g-FTLSqJAR</a>
+      </div>
+    </div>
+    <div class="ph-f-bottom">
+      <div class="ph-f-links">
+        <a href="index.html">首頁</a>
+        <a href="blog.html">文章總覽</a>
+        <a href="sitemap.xml">網站地圖</a>
+        <a href="rss.xml">RSS</a>
+      </div>
+      <p>© <span id="current-year">2026</span> PetLogic 毛毛邏輯 · 設計規劃開發：舒安境 · 內容僅供飼養知識參考，不構成醫療建議</p>
+    </div>
+  </div>
 </footer>
 
-<script src="js/main.js"></script>
+
+<script src="js/main.js?v=20261220v36"></script>
+<script src="js/megamenu.js?v=20261220v36" defer></script>
+<script src="js/site-v2.js?v=20261220v36" defer></script>
 </body>
 </html>

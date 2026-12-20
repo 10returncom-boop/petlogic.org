@@ -1,0 +1,11 @@
+# 本機暫存與備份（不進版控、不上傳 Pages）
+_preview/
+_backup/
+_存檔/
+.wrangler/
+node_modules/
+*.bak-*
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/

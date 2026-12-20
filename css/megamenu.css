@@ -1,0 +1,121 @@
+/* ============================================================
+   PetLogic v2 — 分類目錄 Drawer / Sidebar
+   2026-12-19 · 舒安境
+   ============================================================ */
+
+/* 浮動開啟鈕 */
+.pl-nav-toggle{
+  position:fixed;left:18px;bottom:18px;z-index:150;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 17px;border:1px solid rgba(255,255,255,.22);border-radius:16px;cursor:pointer;
+  font-family:inherit;font-size:.84rem;font-weight:900;letter-spacing:.02em;color:#062A26;
+  background:linear-gradient(140deg,#A8F2E6 0%,#2ECCBB 55%,#1BA79A 100%);
+  box-shadow:0 16px 30px -16px rgba(11,59,54,.85),inset 0 1px 0 rgba(255,255,255,.6);
+  transition:transform .22s cubic-bezier(.22,.68,.34,1),box-shadow .22s
+}
+.pl-nav-toggle:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 22px 36px -16px rgba(11,59,54,.9)}
+.pl-nav-toggle:active{transform:scale(.97)}
+.pl-nav-toggle .pl-ico{font-size:1rem;line-height:1}
+body.pl-nav-open .pl-nav-toggle{opacity:0;pointer-events:none}
+
+/* 遮罩 */
+.pl-nav-overlay{
+  position:fixed;inset:0;z-index:160;background:rgba(6,32,29,.5);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s
+}
+body.pl-nav-open .pl-nav-overlay{opacity:1;visibility:visible}
+
+/* 抽屜 */
+.pl-nav{
+  position:fixed;top:0;right:0;bottom:0;z-index:170;width:min(420px,92vw);
+  display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#FFFFFF 0%,#FBFEFD 100%);
+  box-shadow:-30px 0 70px -30px rgba(6,32,29,.6);
+  transform:translateX(102%);transition:transform .36s cubic-bezier(.22,.68,.34,1);
+  border-left:1px solid rgba(11,59,54,.06)
+}
+body.pl-nav-open .pl-nav{transform:translateX(0)}
+
+.pl-nav-head{
+  position:relative;padding:22px 22px 18px;color:#fff;
+  background:
+    radial-gradient(360px 180px at 88% -20%,rgba(46,204,187,.5) 0%,rgba(46,204,187,0) 65%),
+    linear-gradient(150deg,#0A322E,#0F5F57)
+}
+.pl-nav-head h2{font-size:1.1rem;font-weight:900;letter-spacing:-.01em;margin:0}
+.pl-nav-head p{font-size:.76rem;color:rgba(255,255,255,.6);margin-top:4px;letter-spacing:.04em}
+.pl-nav-close{
+  position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:11px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;font-size:.9rem;
+  transition:background .2s,transform .2s
+}
+.pl-nav-close:hover{background:rgba(255,255,255,.26);transform:rotate(90deg)}
+
+.pl-nav-search{padding:14px 18px 10px;border-bottom:1px solid #EDF4F1}
+.pl-nav-search input{
+  width:100%;padding:11px 14px 11px 38px;border-radius:13px;border:1px solid #DCEAE5;
+  background:#F7FBFA;font-family:inherit;font-size:.88rem;color:#22403B;outline:none;
+  transition:border-color .2s,box-shadow .2s,background .2s
+}
+.pl-nav-search input::placeholder{color:#93A8A3}
+.pl-nav-search input:focus{border-color:#7FE0D3;background:#fff;box-shadow:0 0 0 4px rgba(46,204,187,.14)}
+
+.pl-nav-body{flex:1;overflow-y:auto;padding:12px 14px 20px;scrollbar-width:thin;scrollbar-color:#CFE4DE transparent}
+.pl-nav-body::-webkit-scrollbar{width:7px}
+.pl-nav-body::-webkit-scrollbar-thumb{background:#D6E7E2;border-radius:8px}
+
+.pl-grp{margin-bottom:6px;border-radius:14px;border:1px solid transparent;transition:background .2s,border-color .2s}
+.pl-grp.open{background:#F6FCFA;border-color:#E4F2EE}
+.pl-grp-btn{
+  width:100%;display:flex;align-items:center;gap:10px;padding:11px 12px;border:0;background:none;cursor:pointer;
+  font-family:inherit;text-align:left;border-radius:12px;transition:background .2s
+}
+.pl-grp-btn:hover{background:#F0F9F6}
+.pl-icon{
+  width:30px;height:30px;flex:0 0 30px;border-radius:10px;display:grid;place-items:center;font-size:.95rem;
+  background:linear-gradient(150deg,#EAF9F4,#D3F1E9)
+}
+.pl-name{font-size:.9rem;font-weight:800;color:#173C36;letter-spacing:-.01em}
+.pl-caret{margin-left:auto;font-size:.6rem;color:#A9C0BA;transition:transform .25s}
+.pl-grp.open .pl-caret{transform:rotate(90deg);color:#14867C}
+.pl-grp-btn.is-current .pl-name{color:#0B6F66}
+
+.pl-sub{display:none;padding:2px 12px 12px}
+.pl-grp.open .pl-sub{display:block;animation:plSub .28s ease}
+@keyframes plSub{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.pl-cat-link{
+  display:inline-flex;align-items:center;gap:5px;margin:2px 0 10px;padding:6px 12px;border-radius:999px;
+  font-size:.76rem;font-weight:800;color:#0B6F66;background:#E4F7F2
+}
+.pl-cat-link:hover{background:#D2F1E9;color:#084F49}
+.pl-sub-grp{margin-bottom:10px}
+.pl-sub-title{
+  font-size:.68rem;font-weight:900;letter-spacing:.12em;color:#8FA6A1;
+  padding:6px 0 4px 4px
+}
+.pl-links{list-style:none;margin:0;padding:0}
+.pl-links li{margin:0}
+.pl-links a{
+  display:block;padding:7px 10px 7px 14px;border-radius:9px;font-size:.82rem;font-weight:600;line-height:1.55;
+  color:#3E5B55;position:relative;transition:background .18s,color .18s,padding .18s
+}
+.pl-links a::before{content:"";position:absolute;left:4px;top:50%;width:4px;height:4px;border-radius:50%;background:#CFE3DD;transform:translateY(-50%)}
+.pl-links a:hover{background:#fff;color:#0B6F66;padding-left:18px;box-shadow:0 4px 12px -8px rgba(11,59,54,.5)}
+.pl-links a.pl-current{background:#0B6F66;color:#fff;font-weight:800}
+.pl-links a.pl-current::before{background:#8FF0E2}
+
+.pl-empty{padding:26px 14px;text-align:center;font-size:.84rem;color:#8FA6A1}
+
+.pl-nav-foot{
+  display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px 16px;border-top:1px solid #EDF4F1;background:#fff
+}
+.pl-nav-foot a{
+  font-size:.76rem;font-weight:800;color:#3E5B55;padding:6px 12px;border-radius:999px;background:#F3F9F7;transition:all .2s
+}
+.pl-nav-foot a:hover{background:#0B6F66;color:#fff}
+
+@media (max-width:560px){
+  .pl-nav-toggle{left:12px;bottom:12px;padding:10px 14px;font-size:.78rem;border-radius:14px}
+  .pl-nav{width:100%}
+}

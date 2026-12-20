@@ -597,3 +597,58 @@ img { max-width: 100%; height: auto; display: block; }
   .post-grid { grid-template-columns: 1fr; }
   .category-grid { grid-template-columns: 1fr; }
 }
+
+/* shop-off:20261113 start */
+/* 測試期間隱藏商店入口；測試完成後刪除本段即可恢復 */
+#skShopEntry{display:none!important}
+a[href*="/shop/"],a[href$="/shop"],[href*="shop/index.html"]{display:none!important}
+/* shop-off:20261113 end */
+
+/* ===== 文章比較表 / 總結表 ===== */
+.zt-cmp-group{margin:26px 0 10px;}
+.zt-cmp-lead{display:inline-block;margin:0 0 16px;padding:6px 15px;border-radius:999px;background:var(--primary-light,#e6f5f3);color:var(--primary-dark,#21867a);font-weight:800;font-size:.9rem;}
+.zt-cmp{margin:0 0 22px;}
+.zt-cmp-title{font-size:1.08rem;font-weight:800;color:#0f2521;margin:0 0 6px;line-height:1.5;}
+.zt-cmp-sub{font-size:.92rem;color:var(--text-light,#6b7c85);margin:0 0 10px;line-height:1.7;}
+.zt-cmp-wrap{overflow-x:auto;border:1px solid var(--border,#e0e8e6);border-radius:14px;background:#fff;box-shadow:0 6px 20px rgba(15,37,33,.06);}
+.zt-cmp-wrap table.zt-table{width:100%;min-width:560px;border-collapse:collapse;margin:0;font-size:.92rem;background:#fff;}
+.zt-cmp-wrap table.zt-table thead th{background:linear-gradient(180deg,#2a9d8f,#21867a);color:#fff;font-weight:800;text-align:left;padding:11px 13px;white-space:nowrap;border:0;}
+.zt-cmp-wrap table.zt-table tbody td{padding:11px 13px;border:0;border-bottom:1px solid #eef3f2;color:#264653;line-height:1.7;vertical-align:top;}
+.zt-cmp-wrap table.zt-table tbody tr:nth-child(even){background:#f7fbfa;}
+.zt-cmp-wrap table.zt-table tbody tr:last-child td{border-bottom:0;}
+.zt-cmp-wrap table.zt-table tbody td:first-child{font-weight:800;color:#0f2521;}
+.zt-cmp-note{margin:8px 0 0;padding:7px 0 7px 11px;border-left:3px solid var(--accent,#f4a261);font-size:.9rem;color:var(--text-light,#6b7c85);line-height:1.7;}
+@media (max-width:640px){
+  .zt-cmp-wrap table.zt-table{min-width:0;width:100%;table-layout:fixed;font-size:.79rem;}
+  .zt-cmp-wrap table.zt-table thead th{white-space:normal;padding:8px 7px;font-size:.79rem;}
+  .zt-cmp-wrap table.zt-table tbody td{padding:8px 7px;line-height:1.6;word-break:break-word;}
+  .zt-cmp-wrap table.zt-table thead th:nth-child(1),
+  .zt-cmp-wrap table.zt-table tbody td:nth-child(1){width:26%;}
+}
+/* ---------- 列表分頁（每頁 20 筆） ---------- */
+.pg-nav{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:8px;margin:34px auto 12px;padding:0 12px;
+}
+.pg-nav .pg-btn,.pg-nav .pg-num{
+  appearance:none;cursor:pointer;font-family:inherit;font-size:.9rem;font-weight:800;
+  border-radius:999px;border:1.5px solid #cfe0dd;background:#fff;color:#264653;
+  padding:9px 18px;line-height:1;transition:all .2s ease;
+}
+.pg-nav .pg-num{padding:9px 14px;min-width:40px;}
+.pg-nav .pg-btn:hover:not(:disabled),.pg-nav .pg-num:hover{
+  border-color:#2a9d8f;box-shadow:0 6px 18px rgba(42,157,143,.28);transform:translateY(-2px);
+}
+.pg-nav .pg-num.is-active{
+  background:linear-gradient(135deg,#2a9d8f,#21867a);border-color:#21867a;color:#264653;
+  box-shadow:0 8px 20px rgba(42,157,143,.32);
+}
+.pg-nav .pg-step{background:#264653;color:#fff;border-color:#264653;}
+.pg-nav .pg-step:hover:not(:disabled){background:#2a9d8f;color:#264653;border-color:#2a9d8f;}
+.pg-nav .pg-btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none;transform:none;}
+.pg-nav .pg-info{font-size:.82rem;font-weight:700;color:#5b6472;padding:0 6px;}
+@media (max-width:560px){
+  .pg-nav .pg-num{display:none;}
+  .pg-nav .pg-btn{padding:10px 16px;font-size:.86rem;}
+  .pg-nav .pg-info{order:-1;width:100%;text-align:center;margin-bottom:6px;}
+}

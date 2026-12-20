@@ -1,4 +1,4 @@
-/* ===== PetLogic 寵物知識百科 - Main JS ===== */
+/* ===== PetLogic 毛毛邏輯 - Main JS ===== */
 
 // Dropdown toggle
 function toggleDropdown() {

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>停電 2 小時，爬蟲體溫掉 8 度：備援這樣算 | PetLogic 毛毛邏輯</title>
+<meta name="description" content="熱浪對爬蟲是雙向風險：停電 2 小時，箱內溫度可能掉 8 度。這篇說明三層備援怎麼配、加溫與降溫的臨界值，以及 30 分鐘斷電測試的實際算法。">
+<meta name="keywords" content="爬蟲溫控,停電備援,爬蟲保溫,熱浪,寵物冷知識,加熱墊">
+<meta name="author" content="PetLogic 毛毛邏輯 (petlogic.org)">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="article:section" content="異寵物種誌">
+<meta name="article:tag" content="爬蟲溫控,停電備援,爬蟲保溫,熱浪,寵物冷知識,加熱墊">
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="PetLogic 毛毛邏輯">
+    <meta property="og:title" content="停電 2 小時，爬蟲體溫掉 8 度：備援這樣算">
+    <meta property="og:description" content="熱浪對爬蟲是雙向風險：停電 2 小時，箱內溫度可能掉 8 度。這篇說明三層備援怎麼配、加溫與降溫的臨界值，以及 30 分鐘斷電測試的實際算法。">
+    <meta property="og:url" content="https://petlogic.org/posts/reptile-heatwave-plan">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:image" content="https://petlogic.org/images/hero-post-057.webp">
+    <meta property="og:image:width" content="1536">
+    <meta property="og:image:height" content="1024">
+    <meta property="og:image:alt" content="爬蟲飼養箱內的溫度計與加熱燈配置">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="停電 2 小時，爬蟲體溫掉 8 度：備援這樣算">
+    <meta name="twitter:description" content="熱浪對爬蟲是雙向風險：停電 2 小時，箱內溫度可能掉 8 度。這篇說明三層備援怎麼配、加溫與降溫的臨界值，以及 30 分鐘斷電測試的實際算法。">
+    <meta name="twitter:image" content="https://petlogic.org/images/hero-post-057.webp">
+
+<link rel="canonical" href="https://petlogic.org/posts/reptile-heatwave-plan">
+
+<meta property="article:section" content="異寵物種誌">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "停電 2 小時，爬蟲體溫掉 8 度：備援這樣算",
+  "description": "熱浪對爬蟲是雙向風險。這篇說明停電後箱內溫度實際掉多快、三層備援怎麼配，以及 30 分鐘斷電測試的算法。",
+  "image":"https://petlogic.org/images/hero-post-057.webp",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "author": {"@type": "Organization", "name": "PetLogic 毛毛邏輯", "url": "https://petlogic.org"},
+  "publisher": {"@type": "Organization", "name": "PetLogic 毛毛邏輯", "url": "https://petlogic.org",
+    "logo": {"@type": "ImageObject", "url": "https://petlogic.org/images/logo.webp"}},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://petlogic.org/posts/reptile-heatwave-plan.html"},
+  "articleSection": "異寵物種誌"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "停電多久要緊張？", "acceptedAnswer": {"@type": "Answer", "text": "依物種不同，一般 2 小時內要處理，幼體與熱帶種更短。"}},
+    {"@type": "Question", "name": "暖暖包可以直接放嗎？", "acceptedAnswer": {"@type": "Answer", "text": "要隔布、留空間，避免局部過熱。"}},
+    {"@type": "Question", "name": "溫控器一定要嗎？", "acceptedAnswer": {"@type": "Answer", "text": "強烈建議，可同時防過熱並記錄溫度。"}}
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="../css/style.css?v=20261220a">
+<link id="pl-megamenu-css" rel="stylesheet" href="../css/megamenu.css?v=20261220v36">
+<link rel="stylesheet" href="../css/site-v2.css?v=20261220v36">
+<link rel="icon" type="image/webp" href="../images/logo.webp">
+</head>
+<body>
+<header class="ph-header" id="phHeader">
+  <div class="ph-bar">
+    <a class="ph-brand" href="../index.html" aria-label="PetLogic 毛毛邏輯 首頁">
+      <span class="ph-mark" aria-hidden="true">🐾</span>
+      <span class="ph-brand-t"><b>PetLogic</b><i>毛毛邏輯</i></span>
+    </a>
+    <nav class="ph-nav" aria-label="主選單">
+      <a href="../index.html">首頁</a>
+      <a class="ph-navlink" href="../index.html#cats" id="phMegaBtn" aria-expanded="false" aria-controls="phMega">十大專欄<span class="ph-cv">▾</span></a>
+      <a class="ph-navlink" href="../blog.html" id="phHotBtn" aria-expanded="false" aria-controls="phHot">熱門文章<span class="ph-cv">▾</span></a>
+      <a href="../index.html#about">關於</a>
+    </nav>
+    <div class="ph-tools">
+      <a class="ph-cta" href="../blog.html">開始探索<em>→</em></a>
+      <button type="button" class="ph-mnav-btn" id="phMnavBtn" aria-expanded="false" aria-controls="phMnav">選單<span class="ph-cv">▾</span></button>
+      <button type="button" class="ph-burger" id="phBurger" aria-label="開啟分類目錄">☰</button>
+    </div>
+  </div>
+  <div class="ph-panel ph-mega" id="phMega" hidden></div>
+  <div class="ph-panel ph-hot" id="phHot" hidden></div>
+<div class="ph-mnav" id="phMnav">
+    <a href="../index.html">首頁<span>Home</span></a>
+    <a href="../index.html#cats">十大專欄<span>10 分類</span></a>
+    <a href="../blog.html">熱門文章<span>全部文章</span></a>
+    <a href="../index.html#about">關於<span>About</span></a>
+  </div>
+<div class="ph-chips-wrap">
+  <div class="ph-chips" id="phChips" aria-label="十大專欄快速連結"></div>
+</div>
+</header>
+
+<main class="container" style="padding-top:24px;">
+<nav class="ph-crumb" aria-label="麵包屑"><ol>
+<li><a href="../index.html">首頁</a></li>
+<li><a href="../exotic-species-chronicles.html">🦎 異寵物種誌</a></li>
+<li aria-current="page"><span>🦎停電 2 小時，爬蟲體溫掉 8 度：備援這樣算</span></li>
+</ol></nav>
+
+  <article class="article-full">
+<h1 style="font-size:1.78rem;line-height:1.45;margin:12px 0;color:#0f2521;"><span style="margin-right:8px;">🦎</span>停電 2 小時，爬蟲體溫掉 8 度：備援這樣算</h1>
+    <div style="display:flex;gap:16px;color:var(--text-light);font-size:0.9rem;margin-bottom:20px;flex-wrap:wrap;">
+      <span>⏱️ 閱讀 5 分鐘</span><span>🦎 異寵物種誌</span><span>🗓️ 更新 2026 年 12 月</span>
+    </div>
+
+    <figure style="margin:0 0 24px 0;text-align:center;">
+      <img src="../images/hero-post-057.webp" alt="爬蟲飼養箱內的溫度計與加熱燈配置" style="width:100%;max-height:450px;object-fit:cover;border-radius:12px;" loading="eager">
+      <figcaption style="font-size:0.85rem;color:var(--text-light);margin-top:8px;">爬蟲飼養箱內的溫度計與加熱燈配置</figcaption>
+    </figure>
+
+<div style="background:#eef7ef;border-left:4px solid #2f7d4f;border-radius:4px;padding:16px 20px;margin:22px 0;line-height:1.9;font-size:1rem;color:#1f3a2c;">
+  <p style="margin:0;"><strong style="color:#2f7d4f;font-weight:800;">快速回答：</strong>記起始溫度 → 斷電 30 分鐘再量 → 用「可接受溫差 ÷ 降溫速度」估可撐時間。</p>
+</div>
+    <div class="article-content" style="font-size:1rem;color:#22322f;">
+<p style="font-size:1.06rem;line-height:2.05;margin:0 0 8px;color:#2c3b38;">熱浪對爬蟲是雙向風險：太熱會脫水，停電會失溫。真正要在意的是「斷電後能撐幾小時」。</p>
+
+<div class="zt-cmp-group"><p class="zt-cmp-lead">🧮 兩張表，先懂再往下讀</p><div class="zt-cmp"><h3 class="zt-cmp-title">📊 數字速查：這篇的關鍵數據</h3><p class="zt-cmp-sub">先把文章裡的關鍵數字抓出來，讀內文時對照著看。</p><div class="zt-cmp-wrap"><table class="zt-table"><thead><tr><th>觀察指標</th><th>數值</th><th>白話解讀</th></tr></thead><tbody><tr><td>室溫</td><td>24度</td><td>的房間，加熱燈一停，箱內 2 小時內掉 6 到 8 度很常見</td></tr><tr><td>關掉加熱</td><td>30分鐘</td><td>後再量，算出降溫速度，就知道能撐多久</td></tr><tr><td>例如</td><td>30分鐘</td><td>掉 2 度，可接受最低溫差 8 度，那就是 2 小時，再打七折當安全值</td></tr></tbody></table></div></div><div class="zt-cmp"><h3 class="zt-cmp-title">🗂️ 段落速查：這篇的骨架</h3><p class="zt-cmp-sub">四段話看完文章結構，再決定從哪一段開始細讀。</p><div class="zt-cmp-wrap"><table class="zt-table"><thead><tr><th>段落</th><th>一句話重點</th></tr></thead><tbody><tr><td>一、2 小時掉 8 度是常態</td><td>室溫 24 度的房間，加熱燈一停，箱內 2 小時內掉 6 到 8 度很常見</td></tr><tr><td>二、三層備援</td><td>第一層，行動電源加 USB 加熱墊：低瓦數可以撐 4 到 6 小時</td></tr><tr><td>三、熱浪時反而要防過熱</td><td>全天高溫時加熱燈要關，改用溫控器設定上限</td></tr><tr><td>四、30 分鐘斷電測試</td><td>實際測一次最準：記起始溫度，關掉加熱 30 分鐘後再量，算出降溫速度，就知道能撐多久</td></tr></tbody></table></div></div><p class="zt-cmp-note">兩張表是導讀，不是結論；真正的判斷依據在下面的段落與引用的研究。</p></div>
+<h2 style="font-size:1.32rem;font-weight:800;color:#12302b;border-left:4px solid #C2703D;padding-left:14px;margin:38px 0 16px;line-height:1.5;letter-spacing:.01em;">🔌 一、2 小時掉 8 度是常態</h2>
+<p style="line-height:2.05;margin:14px 0;">密閉飼養箱的保溫能力有限。室溫 24 度的房間，加熱燈一停，箱內 2 小時內掉 6 到 8 度很常見。</p>
+<p style="line-height:2.05;margin:14px 0;">爬蟲是變溫動物，無法自己補熱，體溫掉下來之後連消化都會停擺。</p>
+<h2 style="font-size:1.32rem;font-weight:800;color:#12302b;border-left:4px solid #C2703D;padding-left:14px;margin:38px 0 16px;line-height:1.5;letter-spacing:.01em;">🧰 二、三層備援</h2>
+<p style="line-height:2.05;margin:14px 0;">第一層，行動電源加 USB 加熱墊：低瓦數可以撐 4 到 6 小時。第二層，保麗龍箱加暖暖包：應急 1 到 2 小時。第三層，斷電警報器：溫度低於門檻就叫。</p>
+<p style="line-height:2.05;margin:14px 0;">三層一起做，才算真的備援；只靠一層，遇到長時間停電還是會失守。</p>
+<h2 style="font-size:1.32rem;font-weight:800;color:#12302b;border-left:4px solid #C2703D;padding-left:14px;margin:38px 0 16px;line-height:1.5;letter-spacing:.01em;">☀️ 三、熱浪時反而要防過熱</h2>
+<p style="line-height:2.05;margin:14px 0;">全天高溫時加熱燈要關，改用溫控器設定上限。水盆加大、加深，方便泡水。</p>
+<p style="line-height:2.05;margin:14px 0;">很多人只怕冷，結果在熱浪期間把箱子悶過頭，這反而是夏天最常見的狀況。</p>
+<h2 style="font-size:1.32rem;font-weight:800;color:#12302b;border-left:4px solid #C2703D;padding-left:14px;margin:38px 0 16px;line-height:1.5;letter-spacing:.01em;">⏱️ 四、30 分鐘斷電測試</h2>
+<p style="line-height:2.05;margin:14px 0;">實際測一次最準：記起始溫度，關掉加熱 30 分鐘後再量，算出降溫速度，就知道能撐多久。</p>
+<p style="line-height:2.05;margin:14px 0;">例如 30 分鐘掉 2 度，可接受最低溫差 8 度，那就是 2 小時，再打七折當安全值。</p>
+    </div>
+
+<section style="margin-top:44px;"><h2 style="font-size:1.32rem;font-weight:800;color:#12302b;border-left:4px solid #C2703D;padding-left:14px;margin:38px 0 16px;line-height:1.5;letter-spacing:.01em;">❓ 常見問題 FAQ</h2>
+<div style="margin-bottom:16px;"><h3 style="font-size:1.05rem;color:#2f7d4f;font-weight:800;">Q：停電多久要緊張？</h3><p style="line-height:1.9;margin:6px 0 0;">依物種不同，一般 2 小時內要處理，幼體與熱帶種更短。</p></div>
+<div style="margin-bottom:16px;"><h3 style="font-size:1.05rem;color:#2f7d4f;font-weight:800;">Q：暖暖包可以直接放嗎？</h3><p style="line-height:1.9;margin:6px 0 0;">要隔布、留空間，避免局部過熱。</p></div>
+<div style="margin-bottom:16px;"><h3 style="font-size:1.05rem;color:#2f7d4f;font-weight:800;">Q：溫控器一定要嗎？</h3><p style="line-height:1.9;margin:6px 0 0;">強烈建議，可同時防過熱並記錄溫度。</p></div>
+</section>
+
+<section style="margin-top:44px;"><h2 style="font-size:1.32rem;font-weight:800;color:#12302b;border-left:4px solid #C2703D;padding-left:14px;margin:38px 0 16px;line-height:1.5;letter-spacing:.01em;">📖 延伸閱讀</h2><div class="post-grid">
+<a href="exotic-import-rules.html" class="post-card"><img src="../images/hero-post-061.webp" class="post-card-thumb" alt="異寵進口文件少 1 張，平均多等 21 天" loading="lazy"><div class="post-card-body"><span class="post-card-cat">異寵物種誌</span><h3 class="post-card-title">異寵進口文件少 1 張，平均多等 21 天</h3></div></a>
+<a href="post-057.html" class="post-card"><img src="../images/hero-post-057.webp" class="post-card-thumb" alt="鬃獅蜥飼養：UVB、溫度與食性" loading="lazy"><div class="post-card-body"><span class="post-card-cat">異寵物種誌</span><h3 class="post-card-title">鬃獅蜥飼養：UVB、溫度與食性</h3></div></a>
+<a href="post-058.html" class="post-card"><img src="../images/hero-post-058.webp" class="post-card-thumb" alt="倉鼠品種比較：黃金鼠、三線鼠、老公公鼠" loading="lazy"><div class="post-card-body"><span class="post-card-cat">異寵物種誌</span><h3 class="post-card-title">倉鼠品種比較：黃金鼠、三線鼠、老公公鼠</h3></div></a>
+</div></section>
+
+    <div style="margin-top:44px;padding:20px;background:var(--primary-light);border-radius:12px;text-align:center;">
+      <p style="margin-bottom:8px;font-size:0.9rem;color:var(--text-light);">本文由 <strong style="color:var(--primary-dark);">PetLogic 毛毛邏輯</strong>（<a href="../index.html" style="color:var(--primary);font-weight:600;">petlogic.org</a>）編輯團隊撰寫，用科學邏輯理解你的毛孩。轉載請註明出處。</p>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:8px;">
+        <a href="../blog.html" style="background:var(--primary);color:white;padding:8px 20px;border-radius:20px;text-decoration:none;">看更多文章</a>
+      </div>
+    </div>
+  
+<div class="post-tags" aria-label="文章主題標籤"><span class="post-tags-label">主題標籤</span><a class="tag-chip" href="../tags.html#exotic">#異寵</a><a class="tag-chip" href="../tags.html#product-tests">#商品實測</a><a class="tag-chip" href="../tags.html#exotic-care">#異寵飼養</a></div>
+</article>
+</main>
+
+<footer class="ph-footer">
+  <div class="ph-f-inner">
+    <div class="ph-f-top">
+      <div class="ph-f-brand">
+        <a class="ph-brand" href="../index.html" aria-label="PetLogic 毛毛邏輯 首頁">
+          <span class="ph-mark" aria-hidden="true">🐾</span>
+          <span class="ph-brand-t"><b>PetLogic</b><i>毛毛邏輯</i></span>
+        </a>
+        <p>十大深度專欄，用實驗、數據與研究文獻理解毛孩。每一篇都標明依據來源，難用的商品會直接寫出來。</p>
+        <div class="ph-f-soc">
+          <a href="https://www.facebook.com/petlogic.org" aria-label="Facebook" rel="noopener">FB</a>
+          <a href="https://www.instagram.com/petlogic_org" aria-label="Instagram" rel="noopener">IG</a>
+          <a href="https://www.youtube.com/@petlogic_org" aria-label="YouTube" rel="noopener">YT</a>
+        </div>
+      </div>
+      <div class="ph-f-col">
+        <h4>行為與訓練</h4>
+        <a href="../cat-behavior-lab.html">🐱 貓行為實驗室</a>
+        <a href="../dog-training-science.html">🐕 狗訓練科學</a>
+        <a href="../puppy-kitten-growth.html">🌱 幼犬幼貓成長誌</a>
+      </div>
+      <div class="ph-f-col">
+        <h4>健康、營養與選物</h4>
+        <a href="../pet-nutrition-lab.html">🥼 寵物營養實驗室</a>
+        <a href="../senior-pet-studies.html">🧓 高齡寵物學</a>
+        <a href="../pet-product-science.html">🛒 寵物商品科學</a>
+        <a href="../pet-goods-picks.html">🛍️ 順寵好物推薦</a>
+      </div>
+      <div class="ph-f-col">
+        <h4>文化與生活</h4>
+        <a href="../exotic-species-chronicles.html">🦎 異寵物種誌</a>
+        <a href="../pets-and-city.html">🏙️ 寵物與城市</a>
+        <a href="../pet-culture.html">📜 寵物文化誌</a>
+        <a href="../blog.html">📚 文章總覽</a>
+      </div>
+    </div>
+    <div class="ph-f-sub">
+      <div>
+        <h4>把毛孩的每一天，變成可觀察的數據</h4>
+        <p>訂閱 RSS 取得最新實測報告；有問題也可以直接找我們。</p>
+      </div>
+      <div class="ph-f-btns">
+        <a href="../rss.xml">📡 訂閱 RSS</a>
+        <a class="ghost" href="tel:+886968222201">☎ 0968-222201</a>
+        <a class="ghost" href="../index.html#about">LINE：g-FTLSqJAR</a>
+      </div>
+    </div>
+    <div class="ph-f-bottom">
+      <div class="ph-f-links">
+        <a href="../index.html">首頁</a>
+        <a href="../blog.html">文章總覽</a>
+        <a href="../sitemap.xml">網站地圖</a>
+        <a href="../rss.xml">RSS</a>
+      </div>
+      <p>© <span id="current-year">2026</span> PetLogic 毛毛邏輯 · 設計規劃開發：舒安境 · 內容僅供飼養知識參考，不構成醫療建議</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/megamenu.js?v=20261220v36" defer></script>
+<script src="../js/site-v2.js?v=20261220v36" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+functions
+shop/functions
+shop/_pay-inline.js
+
+# 不發佈：備份、預覽、工具腳本、設定與版控
+_preview
+_backup
+_存檔
+_tools
+.wrangler
+.git
+.gitignore
+*.md
+*.bak-*
